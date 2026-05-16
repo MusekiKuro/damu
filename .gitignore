@@ -1,0 +1,15 @@
+node_modules
+.next
+.vercel
+.next-build
+.next-ci-*
+.next-dev-*
+out
+dist
+coverage
+.env
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+
+.vercel
