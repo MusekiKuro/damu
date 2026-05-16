@@ -4,6 +4,16 @@ import { useState } from "react";
 import { ArrowRight, Loader2, Mail } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 
+function getRedirectOrigin() {
+  const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+
+  if (configuredUrl) {
+    return configuredUrl.replace(/\/$/, "");
+  }
+
+  return window.location.origin;
+}
+
 export function SignInPanel() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -21,11 +31,11 @@ export function SignInPanel() {
     }
 
     const supabase = createSupabaseBrowserClient();
-    const origin = window.location.origin;
+    const redirectOrigin = getRedirectOrigin();
     const { error } = await supabase.auth.signInWithOtp({
       email,
       options: {
-        emailRedirectTo: `${origin}/auth/callback?next=/onboarding`
+        emailRedirectTo: `${redirectOrigin}/auth/callback?next=/onboarding`
       }
     });
 
